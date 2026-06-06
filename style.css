@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHljeGQ0ZGoydWxvemh5amx5NWJkc2ZnMzRsMDZyNGQ5OXNlMDk4diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/5j5B6RnBV3UgSnjtDt/giphy.gif");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* ===== Glassmorphism Design ===== */
+
+/* Signal sections: moderate translucency and blur (background slightly visible) */
+.glass-section {
+  background-color: rgba(100, 116, 139, 0.22) !important;
+  backdrop-filter: blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+.dark .glass-section {
+  background-color: rgba(30, 41, 59, 0.55) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* Elevated elements (header, inputs): more opaque, more blur (more clearly distinguishable) */
+.glass-elevated {
+  background-color: rgba(100, 116, 139, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.dark .glass-elevated {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+/* All buttons: glass-elevated style */
+button {
+  background-color: rgba(100, 116, 139, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+.dark button {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+button:hover {
+  background-color: rgba(100, 116, 139, 0.7) !important;
+}
+.dark button:hover {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Primary action buttons (Modulate, Done) keep their accent color so they stand out */
+#modulate-btn,
+#done-drawing-btn {
+  background-color: rgba(234, 88, 12, 0.85) !important;
+  border-color: rgba(234, 88, 12, 0.5) !important;
+  color: #fff !important;
+}
+#modulate-btn:hover,
+#done-drawing-btn:hover {
+  background-color: rgba(234, 88, 12, 0.95) !important;
+}
+.dark #modulate-btn,
+.dark #done-drawing-btn {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #000 !important;
+}
+.dark #modulate-btn:hover,
+.dark #done-drawing-btn:hover {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+/* Close-expanded buttons: keep dark, semi-transparent for visibility over the canvas */
+.close-expanded-btn {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Custom scrollbar for function output */
+::-webkit-scrollbar {
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Ensure the expanded canvas covers appropriately */
+.canvas-expanded {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 90vw !important;
+  height: 80vh !important;
+  z-index: 100 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+.canvas-expanded .close-expanded-btn {
+  display: flex !important;
+}
+
+/* Expanded overlay backdrop */
+.expand-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  display: none;
+}
+.expand-backdrop.active {
+  display: block;
+}
+
+/* Card hover and micro-interactions */
+section {
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease !important;
+}
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(249, 115, 22, 0.06), 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+.dark section:hover {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 5px 15px rgba(0, 0, 0, 0.2);
+  border-color: #3f3f46 !important; /* zinc-700 */
+}
+
+/* When a canvas inside the section is expanded (fullscreen), the section
+   must not lift on hover — otherwise the fixed-positioned expanded canvas
+   would re-anchor to the shifted section and visibly flicker every frame. */
+section:has(.canvas-expanded):hover {
+  transform: none;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.dark section:has(.canvas-expanded):hover {
+  transform: none;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Premium styled scientific keyboard transition */
+#keyboard-overlay {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Glassmorphism modal styling */
+#drawing-modal {
+  transition: opacity 0.35s ease, backdrop-filter 0.35s ease !important;
+}
+
+/* Button scale micro-animations */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+button:active {
+  transform: scale(0.95);
+}
+
+/* Canvas border focus animation */
+.canvas-container-focus {
+  border-color: #ea580c !important; /* dark orange */
+}
+.dark .canvas-container-focus {
+  border-color: #f3f4f6 !important; /* white */
+}
